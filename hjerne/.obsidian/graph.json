@@ -1,0 +1,42 @@
+{
+  "showTags": false,
+  "showAttachments": false,
+  "showOrphans": true,
+  "showArrow": false,
+  "colorGroups": [
+    {
+      "query": "file:HTML OR file:Elementer OR file:Attributter OR file:\"Semantisk HTML\" OR file:Skjemaer",
+      "color": {
+        "a": 1,
+        "rgb": 14961958
+      }
+    },
+    {
+      "query": "file:CSS OR file:Selektorer OR file:Boksmodellen OR file:Flexbox OR file:Grid OR file:Farger OR file:\"Responsivt design\" OR file:Tilgjengelighet",
+      "color": {
+        "a": 1,
+        "rgb": 2713073
+      }
+    },
+    {
+      "query": "file:JavaScript OR file:Variabler OR file:Funksjoner OR file:Løkker OR file:Hendelser OR file:DOM",
+      "color": {
+        "a": 1,
+        "rgb": 15784783
+      }
+    },
+    {
+      "query": "file:Verktøy OR file:\"VS Code\" OR file:Git OR file:GitHub OR file:Nettleser-DevTools OR file:Obsidian",
+      "color": {
+        "a": 1,
+        "rgb": 9323693
+      }
+    }
+  ],
+  "nodeSizeMultiplier": 1.3,
+  "lineSizeMultiplier": 1,
+  "centerStrength": 0.5,
+  "repelStrength": 12,
+  "linkStrength": 1,
+  "linkDistance": 200
+}
