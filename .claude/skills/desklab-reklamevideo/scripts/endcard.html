@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GlowBar end card</title>
+<style>
+@font-face{font-family:Brico;src:url(node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Brico;src:url(node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:DM;src:url(node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 1000}
+html,body{margin:0;background:#000;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+.t{position:absolute;left:0;top:0;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:12px;font:700 36px DM;color:#f3efe6;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);padding:14px 26px;border-radius:999px}
+.chip i{width:14px;height:14px;border-radius:50%;background:#cdd978;display:inline-block}
+</style></head><body><div id="root">
+<img src="scan/end_bg.jpg" style="position:absolute;inset:0;width:1080px;height:1920px">
+<div id="pcard" style="position:absolute;left:210px;top:420px;width:660px;height:660px;border-radius:40px;overflow:hidden;box-shadow:0 60px 120px -30px rgba(0,0,0,.8)"><img id="pimg" src="assets/g_0.jpg" style="width:660px;height:660px;object-fit:cover;transform-origin:50% 40%"><div id="sweep" style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,240,210,.35) 50%,transparent 65%)"></div></div>
+<div id="name" class="t" style="font:600 140px Brico;color:#fff;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.6)">GlowBar<span style="font-size:.45em;vertical-align:.95em">™</span></div>
+<div id="price" class="t" style="font:800 170px Brico;color:#fff;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.6)">$34.99</div>
+<div id="trust" class="t" style="display:flex;gap:16px"><span class="chip"><i></i>14-day returns</span><span class="chip"><i></i>CE &amp; RoHS certified</span></div>
+<div id="btn" class="t" style="font:800 56px Brico;color:#0b0f0c;background:#ffd9a6;padding:24px 64px;border-radius:999px;box-shadow:0 20px 60px -10px rgba(255,190,120,.6)">Shop now →</div>
+<div id="url" class="t" style="font:600 40px DM;color:rgba(255,255,255,.85)">thedesklab.store</div>
+<div id="black" style="position:absolute;inset:0;background:#000;opacity:0"></div>
+</div><script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x,eOut=x=>1-Math.pow(1-x,3);
+const spring=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(11*x),pop=(t,a,d=.5)=>t<a?0:spring(seg(t,a,a+d));
+const $=i=>document.getElementById(i);
+function put(e,x,y,o={}){e.style.display='flex';const w=e._w||(e._w=e.offsetWidth),h=e._h||(e._h=e.offsetHeight);e.style.transform=`translate(${x-w/2}px,${y-h/2}px) scale(${o.s==null?1:o.s})`;e.style.opacity=o.o==null?1:o.o;}
+window.frame=t=>{const T0=13.62,lt=t-T0,k=eOut(seg(lt,0,.5));const pc=$('pcard');pc.style.transform=`translateY(${70*(1-k)}px) scale(${.92+.08*k})`;pc.style.opacity=k;$('pimg').style.transform=`scale(${1+.06*seg(lt,0,4.9)})`;$('sweep').style.transform=`translateX(${lerp(-760,760,seg(lt,.35,1.35))}px)`;
+ const a=pop(t,13.68);put($('name'),540,300,{s:a,o:clamp(a*2)});const b=pop(t,14.28);put($('price'),540,1195,{s:b,o:clamp(b*2)});
+ const c=pop(t,14.86);put($('trust'),540,1345,{s:c,o:clamp(c*2)});const d=pop(t,15.7);const tap=Math.sin(clamp(seg(t,16.9,17.15))*Math.PI);put($('btn'),540,1480,{s:d*(1-.06*tap),o:clamp(d*2)});
+ const e=pop(t,15.95);put($('url'),540,1590,{s:e,o:clamp(e*2)});$('black').style.opacity=seg(t,18.15,18.5);};
+Promise.all([document.fonts.load('800 50px Brico'),document.fonts.load('600 50px Brico'),document.fonts.load('600 50px DM')]).then(()=>document.fonts.ready).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))).then(()=>{window.ready=true;});
+</script></body></html>
