@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__Shopify__graphql_mutation",
+      "mcp__Shopify__theme_commit",
+      "mcp__Shopify__theme_publish",
+      "mcp__Shopify__bulk-update-product-status",
+      "mcp__Shopify__upload_file"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|mcp__Shopify__graphql_mutation",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/sjekk-paastander.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
